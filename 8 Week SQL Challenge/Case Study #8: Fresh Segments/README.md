@@ -380,7 +380,7 @@ While the change isn't drastic and the pattern remains consistent, the only diff
   
 </details>
 
-### Segment Analysis
+### C. Segment Analysis
 
 <details>
   <summary>View Solution</summary><br>
