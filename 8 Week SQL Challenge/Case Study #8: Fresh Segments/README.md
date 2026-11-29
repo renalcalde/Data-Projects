@@ -184,8 +184,123 @@ WHERE m.month_year < map.created_at;
 *Not all outputs are shown, only the top 5 rows*
 - Since `created_at` shares the same or later month as `month_year`, this means that the 188 rows are valid.
 
-  
 </details>
+
+### B. Interest Analysis
+**1. Which interests have been present in all month_year dates in our dataset?**
+- Use COUNT() + DISTINCT to find the total count for every unique date in `month_year` and unique ids in `interest_id`
+
+```SQL
+SELECT 
+    COUNT(DISTINCT month_year) AS month_year,
+    COUNT(DISTINCT interest_id) AS interest_count
+FROM interest_metrics;
+```
+
+<img width="332" height="66" alt="1" src="https://github.com/user-attachments/assets/af3fe184-e497-4cd9-97d3-c8dc62c6a2fb" /><br>
+- There is a total of 14 unique dates in `month_year` and 1,202 unique interest ids.
+  
+- Create a CTE that counts every unique dates in `month_year` and filter results not to include NULL
+- Then use this CTE to count every unique interest id and filter results so it returns the count of ids who has all the unique dates in `month_year`
+
+```SQL
+WITH months_cte AS(
+    SELECT 
+        interest_id,
+        COUNT(DISTINCT month_year) AS total_months
+    FROM interest_metrics
+    WHERE month_year IS NOT NULL
+    GROUP BY interest_id
+)
+SELECT
+    total_months,
+    COUNT(DISTINCT interest_id) AS interest_count
+FROM months_cte
+WHERE total_months = 14
+GROUP BY total_months;
+```
+
+<img width="348" height="62" alt="1 2" src="https://github.com/user-attachments/assets/aedb8279-fe1b-47b9-ab36-14996c58fdc3" /><br>
+- Only 480 unique ids contain all 14 dates.
+
+
+**2. Using this same total_months measure - calculate the cumulative percentage of all records starting at 14 months - which total_months value passes the 90% cumulative percentage value?**
+- Create a CTE that counts every unique dates in `month_year` and filter results not to include NULL
+- Create another CTE that calculates the cumulative percentage by the sum of every unique id by the unique date over the grand total
+- Filter results so only the months with a 90% or higher are returned
+
+```SQL
+WITH months_cte AS(
+    SELECT 
+        interest_id,
+        COUNT(DISTINCT month_year) AS total_months
+    FROM interest_metrics
+    WHERE month_year IS NOT NULL
+    GROUP BY interest_id
+),
+cumlative_cte AS(
+    SELECT
+        total_months,
+        ROUND(SUM(COUNT(DISTINCT interest_id))OVER(ORDER BY total_months DESC) * 100.0 / SUM(COUNT(DISTINCT interest_id))OVER(), 2) AS cumulative_pct
+    FROM months_cte
+    GROUP BY total_months
+)
+SELECT *
+FROM cumlative_cte
+WHERE cumulative_pct > 90
+```
+
+<img width="349" height="185" alt="2" src="https://github.com/user-attachments/assets/7363c64d-7c18-4313-8576-96852cd5a133" /><br>
+- Interest ids who have 6 months or less have a cumulative percentage of 90% or higher. This means, after 6 months the remaining months only contain 10% of our data because it has the least history. Interest ids with this very little data are hard to trust since the number doesn't explain a real pattern or if it's merely an outlier.
+
+**3. If we were to remove all interest_id values which are lower than the total_months value we found in the previous question - how many total data points would we be removing?**
+- Create a CTE that filters results to keep only the interest ids with fewer than 6 months
+- Use COUNT() to count all rows from the filtered CTE
+
+```SQL
+WITH month_cte AS(
+    SELECT 
+        interest_id
+    FROM interest_metrics
+    WHERE interest_id IS NOT NULL
+    GROUP BY interest_id
+    HAVING COUNT(DISTINCT month_year) < 6
+)   
+SELECT
+    COUNT(*) AS interest_count
+FROM interest_metrics
+WHERE interest_id IN (SELECT interest_id FROM month_cte);
+```
+
+<img width="202" height="69" alt="3" src="https://github.com/user-attachments/assets/96257577-21d1-440c-bb7d-df6b866adf41" /><br>
+- 400 data points will be removed.
+
+**4. Does this decision make sense to remove these data points from a business perspective? Use an example where there are all 14 months present to a removed interest example for your arguments - think about what it means to have less months present from a segment perspective.**
+
+
+**5. After removing these interests - how many unique interests are there for each month?**
+
+```SQL
+WITH month_cte AS(
+    SELECT 
+        interest_id
+    FROM interest_metrics
+    WHERE interest_id IS NOT NULL
+    GROUP BY interest_id
+    HAVING COUNT(DISTINCT month_year) >= 6 
+)   
+SELECT
+    month_year,
+    COUNT(*) AS interest_count
+FROM interest_metrics
+WHERE interest_id IN (SELECT interest_id FROM month_cte)
+GROUP BY month_year
+ORDER BY month_year NULLS FIRST;
+```
+
+<img width="332" height="401" alt="5" src="https://github.com/user-attachments/assets/637fb8a6-3280-4725-96cd-7cb02de1463c" /><br>
+- While the change isn't drastic and the pattern remains consistent, the only difference is that the dates with high count seems 100 shorter than before. Interestingly enough, NULL seems to be greatly affected by this drop as it was previously (in P1,Q2) 1,194 and now at whopping 1! While I did filter out any `month_year` with NULL, there is a single interest id who contains valuable insight.
+
 
 ## Key Takeaways
 ## Challenges
