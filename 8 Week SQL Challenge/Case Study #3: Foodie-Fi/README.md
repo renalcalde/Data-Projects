@@ -10,8 +10,8 @@
 - [Objective](#objective)
 - [Entity Relationship Diagram](#entity-relationship-diagram)
 - [Question & Solution](#question-and-solution)
-- [Challenges](#challenges)
 - [Key Takeaways](#key-takeaways)
+- [Challenges](#challenges)
   
 ## Objective
 Foodie-Fi is a subscription streaming service created by Danny that offers only food-related content. Launched in 2020, it lets customers start with a free trial and then choose one of three plans (basic monthly, pro monthly, or pro annual). Customers can also cancel at any time. This case study uses Danny's subscription data to answer key business questions and help him make data-driven investment and product decisions.
