@@ -27,7 +27,7 @@ There are 3 key datasets in this case study:
 
 ## Question and Solution
 
-View the [full code](data_bank.sql)
+View the [full code](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%234%3A%20Data%20Bank/solutions/data_bank.sql)
 
 ### A. Customer Nodes Exploration
 
