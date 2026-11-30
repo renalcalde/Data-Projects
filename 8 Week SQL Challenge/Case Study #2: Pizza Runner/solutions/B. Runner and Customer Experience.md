@@ -1,7 +1,7 @@
 
 # B. Runner and Customer Experience
 
-**B1. How many runners signed up for each 1 week period? (i.e. week starts 2021-01-01)**
+**Q1. How many runners signed up for each 1 week period? (i.e. week starts 2021-01-01)**
 
 - Use `'2021-01-01'` as a fixed anchor instead of DATE_TRUNC('week', ...), since the question defines weeks starting on that date, whereas DATE_TRUNC('week', ...) starts weeks on Monday
 
@@ -19,7 +19,7 @@ ORDER BY 1;
 
 <img width="450" height="152" alt="1" src="https://github.com/user-attachments/assets/a231acbd-6345-4785-82b2-37061018e875" /><br>
 
-**B2. What was the average time in minutes it took for each runner to arrive at the Pizza Runner HQ to pickup the order?**
+**Q2. What was the average time in minutes it took for each runner to arrive at the Pizza Runner HQ to pickup the order?**
 
 - JOIN `customer_orders` to get each order’s `order_time`, since `runner_orders` only has the pickup time
 - Subtract `order_time` from `pickup_time` to get prep time, convert prep time from an interval to minutes with EXTRACT(EPOCH ...) / 60, since an interval can’t be averaged directly and round to 2 decimals for readability
@@ -40,7 +40,7 @@ GROUP BY r.runner_id;
 <img width="296" height="150" alt="2" src="https://github.com/user-attachments/assets/4a41da36-cc72-4bcf-8fdd-b352cf4951ec" /><br>
 
 
-**B3. Is there any relationship between the number of pizzas and how long the order takes to prepare?**
+**Q3. Is there any relationship between the number of pizzas and how long the order takes to prepare?**
 
 - Create a CTE called `pizza_prep_time` that groups orders by `pizza_count` and AVG the prep time using EXTRACT(EPOCH ...) / 60 and ROUND to 2 decimal places
   
@@ -68,7 +68,7 @@ GROUP BY pizza_count;
 <img width="341" height="158" alt="3 2" src="https://github.com/user-attachments/assets/84d33cd8-7e5c-4c34-ba7d-79d4c3e133cf" /><br>
 - A single pizza roughly takes 12 minutes to prepare, 2 pizzas take about 18 minutes and 3 pizzas take about 29 minutes. While we can't concluded a concrete prep time with pizza count, the data demonstrates an upward trend.
 
-**B4. What was the average distance travelled for each customer?**
+**Q4. What was the average distance travelled for each customer?**
 
 - JOIN `customer_orders` to get each order’s customer, since `runner_orders` has the distance but not `customer_id`
 - Relied on AVG ignoring NULL distances, so cancelled orders are excluded without a separate filter
@@ -86,7 +86,7 @@ ORDER BY c.customer_id;
 
 <img width="335" height="204" alt="4" src="https://github.com/user-attachments/assets/4229a8f2-4fb4-4832-a15c-cd7cbdfda00a" /><br>
 
-**B5. What was the difference between the longest and shortest delivery times for all orders?**
+**Q5. What was the difference between the longest and shortest delivery times for all orders?**
 
 ```SQL
 SELECT 
@@ -100,7 +100,7 @@ FROM runner_orders;
 
 <img width="516" height="104" alt="5" src="https://github.com/user-attachments/assets/150b3c02-88df-4fbd-adbe-640dd9d8398f" /><br>
 
-**B6. What was the average speed for each runner for each delivery and do you notice any trend for these values?**
+**Q6. What was the average speed for each runner for each delivery and do you notice any trend for these values?**
 
 - JOIN `customer_orders` to `runner_orders` and keep only delivered orders
 - `r.distance_km * 60 / r.duration_mins` converts speed to km/h, `duration` is in minutes, so multiplying distance by 60 first is the same as dividing distance by hours
@@ -127,7 +127,7 @@ GROUP BY r.runner_id, r.order_id, r.distance_km, r.duration_mins;
 - Runner 1's average speed is from 38km/h to 60km/h. Runner 2's average speed is from 35km/h to 94km/h. Runner 3's average speed is 40km/h.
 - Runner 2 has the highest average speed, however for the same distance, Runner 2's speed fluctuates.
 
-**B7. What is the successful delivery percentage for each runner?**
+**Q7. What is the successful delivery percentage for each runner?**
 
 - Use a CTE called `success_rate` to act as a tracker for the total and successful deliveries using SUM(CASE WHEN...)
 - Calculate the percentage as `successful_attempts * 100.0/total_attempts` 
