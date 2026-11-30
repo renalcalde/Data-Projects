@@ -1,7 +1,7 @@
 
 # A. Pizza Metrics
 
-**A1. How many pizzas were ordered?**
+**Q1. How many pizzas were ordered?**
 
 ```SQL
 SELECT COUNT(*) FROM customer_orders;
@@ -11,7 +11,7 @@ SELECT COUNT(*) FROM customer_orders;
 
 <img width="164" height="109" alt="Screenshot 2026-11-02 at 7 56 38 PM" src="https://github.com/user-attachments/assets/084a66cf-a67e-4d88-975f-8506611b8408" /><br>
 
-**A2. How many unique customer orders were made?**
+**Q2. How many unique customer orders were made?**
 
 - Use COUNT(DISTINCT `order_id`)) so orders with multiple pizzas are counted once
 
@@ -23,7 +23,7 @@ SELECT COUNT(DISTINCT order_id) FROM customer_orders;
 
 <img width="164" height="105" alt="Screenshot 2026-11-03 at 8 12 47 PM" src="https://github.com/user-attachments/assets/3b2230f3-f30d-4d41-9435-7f4569bd174a" /><br>
 
-**A3. How many successful orders were delivered by each runner?**
+**Q3. How many successful orders were delivered by each runner?**
 
 - Use COUNT since `runner_orders` has one row per order
 - Use a WHERE statement to filter for successful deliveries if `cancellation` is NULL from the `runner_orders` table
@@ -38,7 +38,7 @@ GROUP BY runner_id;
 
 <img width="266" height="148" alt="Screenshot 2026-11-04 at 6 43 04 AM" src="https://github.com/user-attachments/assets/448878c7-a9ea-413b-93f0-58e1cc1e7cff" /><br>
 
-**A4. How many of each type of pizza was delivered?**
+**Q4. How many of each type of pizza was delivered?**
 
 - JOIN `customer_orders` with `runner_orders` and filtered on `cancellation` is NULL so only delivered pizzas are counted
 - JOIN `pizza_names` to GROUP BY the readable name instead of the numeric `pizza_id`
@@ -59,7 +59,7 @@ ORDER BY c.pizza_id;
 <img width="273" height="126" alt="4" src="https://github.com/user-attachments/assets/747b3c49-874e-4f39-b54a-1c8f62ea21e3" /><br>
 - Meatlovers tend to be the most frequently ordered pizza
 
-**A5. How many Vegetarian and Meatlovers were ordered by each customer?**
+**Q5. How many Vegetarian and Meatlovers were ordered by each customer?**
 
 - Use COUNT + CASE to act as a tracker for each pizza type in a single pass, instead of one query per type
   
@@ -77,7 +77,7 @@ ORDER BY c.customer_id;
 
 <img width="541" height="199" alt="5" src="https://github.com/user-attachments/assets/98cd3ebc-115e-423b-8e92-89fa0f02a001" /><br>
 
-**A6. What was the maximum number of pizzas delivered in a single order?**
+**Q6. What was the maximum number of pizzas delivered in a single order?**
 
 - GROUP BY `order_id` to count pizzas per order, then sort in descending order with LIMIT 1 so it only returns a single line with the highest pizza count
 
@@ -95,7 +95,7 @@ LIMIT 1;
 
 <img width="181" height="94" alt="6" src="https://github.com/user-attachments/assets/3df85055-ce4f-461c-b951-d8c76c8be529" /><br>
 
-**A7. For each customer, how many delivered pizzas had at least 1 change and how many had no changes?**
+**Q7. For each customer, how many delivered pizzas had at least 1 change and how many had no changes?**
 
 - Use COUNT + CASE to act as a tracker for the number of times an order has a change or no changes in a single pass, than running two separate queries
 - JOIN to `runner_orders` and filter on `cancellation` is NULL so only delivered pizzas are counted
@@ -117,7 +117,7 @@ ORDER BY c.customer_id;
 
 <img width="524" height="202" alt="7" src="https://github.com/user-attachments/assets/102484ef-7fef-44f9-9a6d-a758553f628a" /><br>
 
-**A8. How many pizzas were delivered that had both exclusions and extras?**
+**Q8. How many pizzas were delivered that had both exclusions and extras?**
 
 - JOIN to `runner_orders` and filtered on `cancellation` is NULL so only delivered pizzas are counted
 - Required both `exclusions` and `extras` to be NOT NULL (using AND, not OR), so only pizzas with both modifications are counted
@@ -135,7 +135,7 @@ WHERE c.exclusions IS NOT NULL
 
 <img width="158" height="104" alt="8" src="https://github.com/user-attachments/assets/4557c855-8e7b-4e21-b372-73a3e6149b7d" /><br>
 
-**A9. What was the total volume of pizzas ordered for each hour of the day?**
+**Q9. What was the total volume of pizzas ordered for each hour of the day?**
 
 - Use EXTRACT(HOUR FROM order_time) to bucket orders by hour regardless of date
 
@@ -154,7 +154,7 @@ ORDER BY hour_of_day;
 <img width="378" height="219" alt="9" src="https://github.com/user-attachments/assets/0e08f472-4c3e-44cd-8308-7461776e8220" /><br>
 - High volume orders seem to take place in the afternoon (1 and 6 PM) and late evening (9 and 11 PM)
 
-**A10. What was the volume of orders for each day of the week?**
+**Q10. What was the volume of orders for each day of the week?**
 
 - Use COUNT(DISTINCT `order_id`) to count for every unique orders, keeping duplicates to one row
 - EXTRACT(DOW ...) to day names with CASE since DOW returns numbers
