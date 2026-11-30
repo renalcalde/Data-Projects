@@ -2,7 +2,7 @@
 # C. Ingredient Optimisation
 *Note: Not all questions from this section was answered, specifically, Question 5 was omitted.*
 
-**C1. What are the standard ingredients for each pizza?**
+**Q1. What are the standard ingredients for each pizza?**
 
 - Use UNNEST(STRING_TO_ARRAY(`toppings`, ',')) to split each comma-separated string of `topping_ids` into an array, then expand the array into one row per topping. Without this, multiple toppings stay packed in a single cell and can’t be counted or joined.
 - Wrapped the result in TRIM to remove the leading spaces left over from the comma separation
@@ -28,7 +28,7 @@ ORDER BY ptc.pizza_id;
 
 <img width="314" height="436" alt="1" src="https://github.com/user-attachments/assets/5f6e3938-2c74-4be0-8abd-acc9f3460b56" /><br>
 
-**C2. What was the most commonly added extra?**
+**Q2. What was the most commonly added extra?**
 
 - Create a CTE called `extra_topping_cte` that applies the same TRIM(UNNEST(STRING_TO_ARRAY(...))) logic to the extras column and uses COUNT(*) to count how often each topping was added across all customer orders
 - Joined to `pizza_toppings` on `topping_id` so the output shows topping names instead of IDs, and sorted by count in descending order so the most popular extra appears first
@@ -57,9 +57,9 @@ ORDER BY etc.extra_toppings_count DESC;
 <img width="579" height="170" alt="2" src="https://github.com/user-attachments/assets/2d06fd51-21e5-4960-9ca1-3130c2b8f431" /><br>
 - Bacon is the most commonly added ingredient (added 4 times)
 
-**C3. What was the most common exclusion?**
+**Q3. What was the most common exclusion?**
 
-- Reused the same approach as C2, swapping `extras` for `exclusions`
+- Reused the same approach as Q2, swapping `extras` for `exclusions`
 
 ```SQL
 WITH exclusion_topping_cte AS(
@@ -85,7 +85,7 @@ ORDER BY etc.exclusion_toppings_count DESC;
 <img width="631" height="173" alt="3" src="https://github.com/user-attachments/assets/96c74bd3-53f1-48c5-b93e-d83c65600c42" /><br>
 - Cheese is the most commonly excluded ingredient (excluded 4 times)
 
-**C4. Generate an order item for each record in the `customers_orders` table in the format of one of the following:**<br>
+**Q4. Generate an order item for each record in the `customers_orders` table in the format of one of the following:** <br>
    **- `Meat Lovers`**<br>
    **- `Meat Lovers - Exclude Beef`**<br>
    **- `Meat Lovers - Extra Bacon`**<br>
@@ -128,7 +128,7 @@ ORDER BY c.order_id;
 
 <img width="1015" height="371" alt="4" src="https://github.com/user-attachments/assets/556a80db-47ce-41d0-a9b0-2aad75507cc0" /><br>
 
-**C6. What is the total quantity of each ingredient used in all delivered pizzas sorted by most frequent first?**
+**Q6. What is the total quantity of each ingredient used in all delivered pizzas sorted by most frequent first?**
 - Create a CTE called `pizza_toppings_cte` that uses TRIM(UNNEST(STRING_TO_ARRAY(...))) to turn each pizza’s topping list into one row per topping
 - Filter for successful deliveries only and sorted by COUNT in descending order so the most frequent ingredient is at the top
 
