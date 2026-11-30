@@ -26,6 +26,8 @@ There are 2 key datasets for this case study:
 
 ## Question and Solution
 
+View the [full code](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%238%3A%20Fresh%20Segments/solutions/fresh_segments.sql)
+
 ### A. Data Exploration and Cleansing
 
 <details>
