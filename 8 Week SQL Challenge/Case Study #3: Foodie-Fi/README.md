@@ -26,7 +26,7 @@ There are 2 key datasets for this case study:
 </p>
   
 ## Question and Solution
-View the [full code](foodie_fi.sql)
+View the [full code](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%233%3A%20Foodie-Fi/solutions/foodie_fi.sql)
 
 ### A. Customer Journey
 
