@@ -833,7 +833,7 @@ INNER JOIN combine_cte cc
 
 ## Key Takeaways
 
-**Buisness Insights**
+### Buisness Insights
 
 - The median transaction is $509.50 in gross revenue with the middle half of transactions falling between $375.75 and $647.00.
 - Members make up 60.03% of transactions, but their average gross revenue ($516) is almost the same as non-members ($515), so membership doesn't increase spendings.
@@ -843,7 +843,7 @@ INNER JOIN combine_cte cc
 - Men's White Tee Shirt, Women's Grey Fashion Jacket and Men's Teal Button Up Shirt are often bought together in 352 transactions.
 - The top product in Jeans, Jackets and Shirts brings in over half of its segment's revenue, while Socks are the most evenly spread. Jackets account for 63.79% of Women's revenue, and the weakest product is the Men's Teal Button Up Shirt (8.98% of shirt revenue). A promotion is worth testing to increase Men's Teal Button Up Shirt sales before cutting its stock, since it's part of the most common 3 product combination.  
 
-**Key Insights**
+### Technical Skills
 
 - Learn how to use a VIEW along with DROP...CASCADE so I can rerun the script without errors.
 - Learned about the combination formula and how to apply it in SQL using JOIN with '<' to find all possible combinations.
