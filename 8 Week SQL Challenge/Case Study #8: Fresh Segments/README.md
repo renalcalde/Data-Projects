@@ -33,7 +33,7 @@ View the [full code](https://github.com/renalcalde/Data-Projects/blob/main/8%20W
 <details>
   <summary>View Solution</summary><br>
 
-  **1. Update the `fresh_segments.interest_metrics` table by modifying the `month_year` column to be a date data type with the start of the month**
+**A1. Update the `fresh_segments.interest_metrics` table by modifying the `month_year` column to be a date data type with the start of the month**
 
   Use a CAST on `_month`, `_year` to convert the columns into proper INT data types and TO_DATE() to convert `month_year` into a date with a 'MM/YYYY' format.
 
@@ -48,7 +48,7 @@ View the [full code](https://github.com/renalcalde/Data-Projects/blob/main/8%20W
 *Not all outputs are shown, only the top 5 rows*
 
 
-**2. What is count of records in the `fresh_segments.interest_metrics` for each `month_year` value sorted in chronological order (earliest to latest) with the null values appearing first?**
+**A2. What is count of records in the `fresh_segments.interest_metrics` for each `month_year` value sorted in chronological order (earliest to latest) with the null values appearing first?**
 
 Use COUNT() to count the number of rows and GROUP BY `month_year` to find the number for every unique month. Then add NULLS FIRST to ORDER BY to ensure NULL is at the top.
 
@@ -65,7 +65,7 @@ ORDER BY month_year NULLS FIRST;
 A majority of our data has a missing `month_year` since NULL has the largest count (1,194) than any months. Following this, August 2019 has the second largest count of records with 1,149 while July 2018 has the lowest count of 729. Overall, the table shows a steady growth. In the beginning, from August to October 2018 numbers were ranging in the 700s, then peaked to the 900s and 1000s during November 2018 to April 2019, and eventually evened out to the 800s after May 2019. But as seen in August 2019, the number is starting to pick up again. 
 
 
-**3. What do you think we should do with these null values in the `fresh_segments.interest_metrics`**
+**A3. What do you think we should do with these null values in the `fresh_segments.interest_metrics`**
 
 Before determining our next step of action, we should explore the NULLS in our dataset. I decided to count the total of ids who has a NULL in `month_year` along with the percentage split.
 
@@ -80,7 +80,7 @@ FROM interest_metrics;
 <img width="431" height="65" alt="Screenshot 2026-11-28 at 8 48 32 PM" src="https://github.com/user-attachments/assets/46d234ae-473c-4496-97e2-51fe8f7f7fee" /><br>
 There is 1,194 rows where `month_year` is NULL, this takes up 8.37% of our dataset. We can remove these rows if we believe they don't provide any additional information.
 
-**4. How many `interest_id` values exist in the `fresh_segments.interest_metrics` table but not in the `fresh_segments.interest_map` table? What about the other way around?**
+**A4. How many `interest_id` values exist in the `fresh_segments.interest_metrics` table but not in the `fresh_segments.interest_map` table? What about the other way around?**
 
 Use COUNT() to count the total of unique interest ids in both `interest_metrics` and `interest_maps` using a CROSS JOIN.
 
@@ -110,7 +110,7 @@ WHERE m.interest_id IS NULL;
 It seems that a common theme that is overlooked in metrics but in maps are video game interests along with wrestling, astronomy, Doctor Who fans, and Israel trip planning. It's possible that clicks were not documented for the missing ids or there is a lack of interest.
 
 
-**5. Summarise the `id` values in the `fresh_segments.interest_map` by its total record count in this table**
+**A5. Summarise the `id` values in the `fresh_segments.interest_map` by its total record count in this table**
 
 This question was a bit confusing as it was unclear what was the main objective. If I were to run a query that counts for every unique ids in maps, I assume that the count per unique id will be 1. So, I decided to check if my logical was correct by also checking for any duplicates in `interest_map`.  
 
@@ -142,7 +142,7 @@ ORDER BY record_count DESC;
 *Not all outputs are shown, only the top 5 rows*
 
 
-**6. What sort of table join should we perform for our analysis and why? Check your logic by checking the rows where `interest_id = 21246` in your joined output and include all columns from `fresh_segments.interest_metrics` and all columns from `fresh_segments.interest_map` except from the id column.**
+**A6. What sort of table join should we perform for our analysis and why? Check your logic by checking the rows where `interest_id = 21246` in your joined output and include all columns from `fresh_segments.interest_metrics` and all columns from `fresh_segments.interest_map` except from the id column.**
 
 Use an INNER JOIN to match the rows between `interest_metrics` and `interest_map`.
 
@@ -169,7 +169,7 @@ WHERE interest_id = '21246' AND m.month_year IS NOT NULL;
 <img width="1830" height="277" alt="6 2" src="https://github.com/user-attachments/assets/14ebf1c0-a8ff-4618-87d4-2ff263de7afa" /><br>
 
 
-**7. Are there any records in your joined table where the `month_year` value is before the `created_at` value from the `fresh_segments.interest_map` table? Do you think these values are valid and why?**
+**A7. Are there any records in your joined table where the `month_year` value is before the `created_at` value from the `fresh_segments.interest_map` table? Do you think these values are valid and why?**
 
 Use COUNT() and filter results to return the count of those with `month_year` before `created_at`.
 
@@ -198,7 +198,7 @@ Since `created_at` shares the same or later month as `month_year`, this means th
 <details>
   <summary>View Solution</summary><br>
 
-  **1. Which interests have been present in all `month_year` dates in our dataset?**
+**B1. Which interests have been present in all `month_year` dates in our dataset?**
 
 To understand our data, we should first count all unique months in `month_year` and every unique `interest_id`.
 
@@ -235,7 +235,7 @@ GROUP BY total_months;
 Only 480 unique ids contain all 14 months.
 
 
-**2. Using this same `total_months` measure - calculate the cumulative percentage of all records starting at 14 months - which `total_months` value passes the 90% cumulative percentage value?**
+**B2. Using this same `total_months` measure - calculate the cumulative percentage of all records starting at 14 months - which `total_months` value passes the 90% cumulative percentage value?**
 
 To calculate the cumulative percentage I would need to divide the cumulative frequency by the total frequency multiplied by 100. To do so, I did the following steps:
 
@@ -268,7 +268,7 @@ WHERE cumulative_pct > 90
 Interest ids with 6 months or less only takes up about 10% of our data. Because it has very little data this makes the ids harder to trust since their count doesn't explain a real pattern.
 
 
-**3. If we were to remove all `interest_id` values which are lower than the `total_months` value we found in the previous question - how many total data points would we be removing?**
+**B3. If we were to remove all `interest_id` values which are lower than the `total_months` value we found in the previous question - how many total data points would we be removing?**
 
 Use COUNT() to count all the rows from a CTE that excludes results with interest ids that are fewer than 6 months.
 
@@ -291,7 +291,7 @@ WHERE interest_id IN (SELECT interest_id FROM month_cte);
 400 data points will be removed.
 
 
-**4. Does this decision make sense to remove these data points from a business perspective? Use an example where there are all 14 months present to a removed `interest` example for your arguments - think about what it means to have less months present from a segment perspective.**
+**B4. Does this decision make sense to remove these data points from a business perspective? Use an example where there are all 14 months present to a removed `interest` example for your arguments - think about what it means to have less months present from a segment perspective.**
 
 To understand how these values influence buisness perspective, I decided to pull two examples from the dataset. One that contains all 14 months and another that contains less than 6 months.
 
@@ -354,7 +354,7 @@ FROM interest_metrics;
 There are 400 data points that contains less than 6 months out of 14,273 ids (including duplicates in `interest_metrics`) which is 2.80% of data. Because this percentage is small, we can remove the data since it doesn't add meaningful insight to our analysis, which also allowing us to focus on much stronger data.
 
 
-**5. After removing these interests - how many unique interests are there for each month?**
+**B5. After removing these interests - how many unique interests are there for each month?**
 
 We will create a CTE that filters results with 6 months and higher, then GROUP BY every unique month.
 
@@ -377,7 +377,7 @@ ORDER BY month_year NULLS FIRST;
 ```
 
 <img width="332" height="401" alt="5" src="https://github.com/user-attachments/assets/637fb8a6-3280-4725-96cd-7cb02de1463c" /><br>
-While the change isn't drastic and the pattern remains consistent, the only difference is that the months with high count seems 100 shorter than before. Interestingly enough, NULL seems to be greatly affected by this removal as it was previously (in P1,Q2) 1,194 and dropped to 1. While I did filter out any `month_year` with NULL, there is a single interest id with a valuable insight.
+While the change isn't drastic and the pattern remains consistent, the only difference is that the months with high count seems 100 shorter than before. Interestingly enough, NULL seems to be greatly affected by this removal as it was previously (in A2) 1,194 and dropped to 1. While I did filter out any `month_year` with NULL, there is a single interest id with a valuable insight.
 
   
 </details>
@@ -387,7 +387,7 @@ While the change isn't drastic and the pattern remains consistent, the only diff
 <details>
   <summary>View Solution</summary><br>
 
-  **1. Using our filtered dataset by removing the interests with less than 6 months worth of data, which are the top 10 and bottom 10 interests which have the largest composition values in any `month_year`? Only use the maximum composition value for each interest but you must keep the corresponding `month_year`**
+**C1. Using our filtered dataset by removing the interests with less than 6 months worth of data, which are the top 10 and bottom 10 interests which have the largest composition values in any `month_year`? Only use the maximum composition value for each interest but you must keep the corresponding `month_year`**
 
 For this section, I decided to create table that filters out the ids with less than 6 months.
 
@@ -450,7 +450,7 @@ LIMIT 10;
 While the interest varies, a majority of these ids share the same composition value between 1.51 and 1.53.
 
 
-**2. Which 5 interests had the lowest average `ranking` value?**
+**C2. Which 5 interests had the lowest average `ranking` value?**
 
 Use AVG() on `ranking` and GROUP BY `interest_id`, then ORDER BY the average ranking and LIMIT to the top 5.
 
@@ -471,7 +471,7 @@ LIMIT 5;
 It appears that clothing items have the lowest average ranking. 
 
 
-**3. Which 5 interests had the largest standard deviation in their `percentile_ranking` value?**
+**C3. Which 5 interests had the largest standard deviation in their `percentile_ranking` value?**
 
 Because we are using a table that is a subset from a population (ids that only contains 6 months or higher versus all ids), we will use a sample standard deviation for our calculation.
 
@@ -493,7 +493,7 @@ LIMIT 5;
 Techies has the largest standard deviation of 30.18, meaning it has the highest variability and widest spread of values around its mean compared to all other groups.
                                                                                                                                 
                                                                                                                             
-**4. For the 5 interests found in the previous question - what was minimum and maximum `percentile_ranking` values for each interest and its corresponding `year_month` value? Can you describe what is happening for these 5 interests?**
+**C4. For the 5 interests found in the previous question - what was minimum and maximum `percentile_ranking` values for each interest and its corresponding `year_month` value? Can you describe what is happening for these 5 interests?**
 
 Use ROW_NUMBER() to assign unique row numbers to every `interest_id` based on both their minimum and maximum `percentile_ranking`. Then filter the results so it not only returns the minimum and maximum percentile ranking, but also the minimum and maximum months linked to those rankings.
 
@@ -530,9 +530,9 @@ LIMIT 5;
 This further shows why Techies has a large standard deviation of 30.18 since it's minimum value is 7.92 and maximum value is 86.69. 
 
 
-**5. How would you describe our customers in this segment based off their composition and ranking values? What sort of products or services should we show to these customers and what should we avoid?**
+**C5. How would you describe our customers in this segment based off their composition and ranking values? What sort of products or services should we show to these customers and what should we avoid?**
 
-Using our previous query that looks at the top 10 based off their composition (Q1), we can see that some repeat multiple times such as Work Comes First Travelers. To understand customers better, we'll explore every unique interest and their summary that appear in the top 10 based on composition.
+Using our previous query that looks at the top 10 based off their composition (C1), we can see that some repeat multiple times such as Work Comes First Travelers. To understand customers better, we'll explore every unique interest and their summary that appear in the top 10 based on composition.
 
 ```SQL
 SELECT * FROM interest_map WHERE id IN (21057, 6284, 39, 77, 12133);
@@ -541,7 +541,7 @@ SELECT * FROM interest_map WHERE id IN (21057, 6284, 39, 77, 12133);
 <img width="1790" height="164" alt="5" src="https://github.com/user-attachments/assets/005d4ece-fe69-4592-a172-39b2df1f69fd" /><br>
 Interest ids with a high composition value seems to follow a trend of luxury items. Suggesting customers are more interested in luxury items and travel experiences.
 
-We'll do the same for the top 5 with the lowest ranking values (Q2).
+We'll do the same for the top 5 with the lowest ranking values (C2).
 
 ```SQL
 SELECT * FROM interest_map WHERE id IN (41548, 42203, 115, 171, 6206);
@@ -563,7 +563,7 @@ Therefore, it's recommended that we continue to show customers high luxury items
 
 Average composition can be calculated by dividing the `composition` column by the `index_value` column rounded to 2 decimal places.
 
-**1. What is the top 10 interests by the average composition for each month?**
+**D1. What is the top 10 interests by the average composition for each month?**
 
 Calculate the average composition by diving the `composition` over the `index_value`. Create a CTE that uses ROW_NUMBER() to rank the average composition for every interest id within each month. Then ORDER BY in descending order so that the highest value is at the top and LIMIT to the top 10. 
 
@@ -593,9 +593,9 @@ WHERE rn <= 10;
 *Not all outputs are shown, only showing the top 10 for July 2018*
 
 
-**2. For all of these top 10 interests - which interest appears the most often?**
+**D2. For all of these top 10 interests - which interest appears the most often?**
 
-To find which interest ids appear the most often, add to the query from the pervious question (Q1). Specifically, add COUNT() and GROUP BY interest id, then ORDER BY in descending order so that the most frequent interest ids are at the top.
+To find which interest ids appear the most often, add to the query from the pervious question (D1). Specifically, add COUNT() and GROUP BY interest id, then ORDER BY in descending order so that the most frequent interest ids are at the top.
 
 ```SQL
 WITH rank_cte AS(
@@ -636,9 +636,9 @@ ORDER BY total DESC;
 Luxury Bedding Shoppers, Alabama Trip Planners and Solar Energy Researchers are the most frequent ids in the top 10 with a high average composition, appearing with a total of 10 times.
 
 
-**3. What is the average of the average composition for the top 10 interests for each month?**
+**D3. What is the average of the average composition for the top 10 interests for each month?**
 
-Use the same query as Q1, but simply add the AVG() function.
+Use the same query as the previous question (D1), but simply add the AVG() function.
 
 ```SQL
 WITH rank_cte AS(
@@ -668,7 +668,7 @@ ORDER BY month_year, avg_avg_comp DESC;
 *Not all outputs are shown, only the top 10 for July 2018*
 
 
-**4. What is the 3 month rolling average of the max average composition value from September 2018 to August 2019 and include the previous top ranking interests in the same output shown below.**
+**D4. What is the 3 month rolling average of the max average composition value from September 2018 to August 2019 and include the previous top ranking interests in the same output shown below.**
 
 First create a CTE that uses ROW_NUMBER() to rank the average composition for every interest id within each month. Then create another CTE that calculates the moving average. This is achieved by using an AVG()OVER(... ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) on the average composition, extracting information from the last two rows. Use a LAG() on interest id and a CONCAT to string together the name of the interest and it's average composition from the a specific month. Filter results so that all the rows are between September 2018 and August 2019.
 
@@ -702,7 +702,7 @@ SELECT * FROM month_cte WHERE month_year BETWEEN '2018-09-01' AND '2019-08-01';
 <img width="1267" height="326" alt="4" src="https://github.com/user-attachments/assets/2cbb508e-4bcc-41c6-9257-3a7df830fbf9" /><br>
 
 
-**5. Provide a possible reason why the max average composition might change from month to month? Could it signal something is not quite right with the overall business model for Fresh Segments?**
+**D5. Provide a possible reason why the max average composition might change from month to month? Could it signal something is not quite right with the overall business model for Fresh Segments?**
 
 It's possible that the max average composition changes from month to month due to seasonality and events. Interests tied to holidays, travel seasons, or events (like "Alabama Trip Planners" or "Solar Energy Researchers") rise and fall through the year, so a different interest can take the top spot each month.
 
