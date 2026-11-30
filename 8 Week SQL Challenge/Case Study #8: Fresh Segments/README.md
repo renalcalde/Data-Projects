@@ -709,7 +709,7 @@ It's possible that the max average composition changes from month to month due t
 </details>
 
 ## Key Takeaways
-**Buisness Insights**
+### Buisness Insights
 - 1,194 rows (8.37%) have a NULL month_year, and 7 interest ids exist in interest_map but never appear in interest_metrics.
 - 188 rows have a month_year earlier than created_at, but they are still valid. month_year is stored as the first of every month, and created_at falls in the same month or later.
 - Only 480 of 1,202 interest ids appear in all 14 months.
@@ -719,7 +719,7 @@ It's possible that the max average composition changes from month to month due t
 - Luxury Bedding Shoppers, Alabama Trip Planners, and Solar Energy Researchers were the most frequent interests in the monthly top 10 (10 times each), making them the most consistently strong interests.
 - Keep monitoring the monthly top interest to see whether engagement is concentrating or spreading out.
 
-**Key Insights**
+### Technical Skills
 - Used ROWS BETWEEN 2 PRECEDING AND CURRENT ROW to calculate a 3-month rolling average, which smooths out month-to-month swings in the top interest's composition.
 - Compared STDDEV_SAMP vs STDDEV_POP. I used STDDEV_SAMP to measure how much each interest's percentile ranking varies across the months available, since each interest only has a sample of up to 14 months.
 
