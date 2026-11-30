@@ -9,8 +9,8 @@
 - [Objective](#objective)
 - [Entity Relationship Diagram](#entity-relationship-diagram)
 - [Question & Solution](#question-and-solution)
-- [Challenges](#challenges)
 - [Key Takeaways](#key-takeaways)
+- [Challenges](#challenges)
 
 ## Objective
 Created by Danny, Data Bank is a digital banking system that also offers cloud storage that scales with a customer's balance.​ The management team at Data Bank wants to increase their total customer base and use customer data to understand demand needs.
@@ -26,9 +26,15 @@ There are 3 key datasets in this case study:
 </p>
 
 ## Question and Solution
+
 View the [full code](data_bank.sql)
+
 ### A. Customer Nodes Exploration
-**1. How many unique nodes are there on the Data Bank system?**
+
+<details>
+  <summary>View Solution</summary><br>
+
+**Q1. How many unique nodes are there on the Data Bank system?**
 - Use COUNT() with DISTINCT to find the number of unique nodes
   
 ```SQL
@@ -40,7 +46,7 @@ SELECT COUNT(DISTINCT node_id) FROM customer_nodes;
 <img width="141" height="68" alt="1" src="https://github.com/user-attachments/assets/c45fe687-f51f-4382-94d6-d0fc5cf7420b" /><br>
 - Data Bank has 5 unique nodes.
 
-**2. What is the number of nodes per region?**
+**Q2. What is the number of nodes per region?**
 - Use JOIN to get the name for each region
 
 ```SQL
@@ -59,7 +65,7 @@ ORDER BY r.region_name;
 <img width="281" height="165" alt="2" src="https://github.com/user-attachments/assets/63362348-1d80-4380-af93-e200fa1009c2" /><br>
 - Each region has 5 unique nodes.
 
-**3. How many customers are allocated to each region?**
+**Q3. How many customers are allocated to each region?**
 - Use JOIN to get the name for each region and a COUNT() with DISTINCT to find the number of customers per region
 
 ```SQL
@@ -78,7 +84,7 @@ ORDER BY r.region_name;
 <img width="281" height="167" alt="3" src="https://github.com/user-attachments/assets/e9c23865-eb92-4de9-a66d-004ee80da13f" /><br>
 - Australia has the highest count with 110 customers in comparison to Europe who only has total of 88 customers.
 
-**4. How many days on average are customers reallocated to a different node?**
+**Q4. How many days on average are customers reallocated to a different node?**
 - Find the earliest and latest dates using MIN and MAX. After identifying that the maximum `end_date` is '9999-12-31', I checked the rest of the `end_date` in descending order to see if there is any odd dates as well
 - After confirming there isn't, I use AVG() to find the difference of days between `end_date` and `start_date` and ROUND() to 2 decimal places
 - Filter the results so that the `end_date` doesn't contain '9999-12-31' 
@@ -109,7 +115,7 @@ WHERE end_date != '9999-12-31';
 - On average, customer's remain in a node for about 14.63 days or 15 days.
 - After checking that all customers have '9999-12-31' in their latest `end_date`, this suggests that '9999-12-31' is a placeholder that represents the current node that the customer is in. 
 
-**5. What is the median, 80th and 95th percentile for this same reallocation days metric for each region?**
+**Q5. What is the median, 80th and 95th percentile for this same reallocation days metric for each region?**
 - Find the days between `end_date` and `start_date`
 - Filter results so that the `end_date` doesn't contain '9999-12-31'
 - Use PERCENTILE_COUNT() to find the specific percentile values across the sorted set of numbers
@@ -141,9 +147,15 @@ ORDER BY r.region_name;
 <img width="598" height="160" alt="5" src="https://github.com/user-attachments/assets/6a848fa2-f61b-450b-85ce-24261de158cf" /><br>
 - All of the regions share the same median of 15 days and a 95th percentile of 28 days. For the 80th percentile, Africa and Europe share 24 days while the remaining regions share 23.
 - While all the regions are similarly consistent, Africa and Europe appear to be only a day behind when it comes to reallocating their customers.
+  
+</details>
 
 ### B. Customer Transactions
-**1. What is the unique count and total amount for each transaction type?**
+
+<details>
+  <summary>View Solution</summary><br>
+
+**Q1. What is the unique count and total amount for each transaction type?**
 - Use COUNT() to find the number per transaction type and SUM() to find the total amount for each transaction type
 
 ```SQL
@@ -161,7 +173,7 @@ ORDER BY txn_type;
 <img width="340" height="113" alt="1" src="https://github.com/user-attachments/assets/b7697fe9-ad9b-4945-a10c-90b4d716b7f2" /><br>
 - Deposit has the highest count (2671) and total amount ($1,259,168). In comparison to withdrawal, who has the lowest count (1580) and total amount ($793,003). This suggests depositing money into the Data Bank system, is a popular feature for customers.
 
-**2. What is the average total historical deposit counts and amounts for all customers?**
+**Q2. What is the average total historical deposit counts and amounts for all customers?**
 - Similar logic to Q1, but filter results so it returns the count, total amount and the average amount per deposit
 - AVG() the total count, total amount, and average deposit
 
@@ -188,7 +200,7 @@ FROM deposit_cte;
 <img width="529" height="70" alt="2" src="https://github.com/user-attachments/assets/f7e9fab1-7025-4da3-a247-f2dfa8c0538d" /><br>
 - Customers have deposited money into their account about 5 times totaling roughly $2,718.24 with an average of $508.61 per deposit.
 
-**3. For each month - how many Data Bank customers make more than 1 deposit and either 1 purchase or 1 withdrawal in a single month?**
+**Q3. For each month - how many Data Bank customers make more than 1 deposit and either 1 purchase or 1 withdrawal in a single month?**
 - Create a CTE to act as a tracker and count the times a customer either deposit, purchase or withdrawals money
 - Filter the results so that deposit count is greater than one AND purchase or withdrawal count is exactly one time
 - Use EXTRACT() to get the month number and TO_CHAR() to add the name of the month from `txn_date`, then GROUP BY the month
@@ -220,7 +232,7 @@ ORDER BY month;
 - January has the highest count for customers who deposited more than 1 time and has only once purchased or withdrawal money from their account.
 - This shows that customers where highly conservative using their money in the beginning of the year or the first time they open a Data Bank account. April has a concerningly low amount of customers who meet this requirement, it's possible that the data is incomplete for this month and should be investigated further.
 
-**4. What is the closing balance for each customer at the end of the month?**
+**Q4. What is the closing balance for each customer at the end of the month?**
 - Use DATE_TRUNC() to find the earliest and latest transaction dates across the table
 - Use a RECURSIVE CTE to implement all four months per customer even if there is no net change for that month
 - Calculate the monthly net change
@@ -281,10 +293,10 @@ ORDER BY customer_id, month_end;
 
 **Result**:
 
-*Not all output is shown, only the first 3 customers are displayed*
 <img width="611" height="328" alt="4" src="https://github.com/user-attachments/assets/6d8f97a1-f226-4945-907b-e2539b0d4991" /><br>
+*Not all output is shown, only the first 3 customers are displayed*
 
-**5. What is the percentage of customers who increase their closing balance by more than 5%?**
+**Q5. What is the percentage of customers who increase their closing balance by more than 5%?**
 - Calculate for the net_change and use (SUM()OVER) to find the closing balance
 - Compare each closing balance to the previous row using LAG() and use NULLIF() to avoid dividing by zero
 - Filter results so customers whose balance grew by more than 5% are kept
@@ -330,7 +342,13 @@ WHERE percentage_increase > 5;
 <img width="173" height="67" alt="5" src="https://github.com/user-attachments/assets/14d958a4-4040-4f9e-8d31-3b7243a3e01d" /><br>
 - About 75.8% of customers had an increase in their closing balance by more than 5%.
 
+</details>
+
 ### C. Data Allocation Challenge
+
+<details>
+  <summary>View Solution</summary><br>
+
 To test out a few different hypotheses - the Data Bank team wants to run an experiment where different groups of customers would be allocated data using 3 different options:
 
 - Option 1: data is allocated based off the amount of money at the end of the previous month
@@ -344,6 +362,8 @@ For this multi-part challenge question - you have been requested to generate the
 - minimum, average and maximum values of the running balance for each customer
 
 **Using all of the data available - how much data would have been required for each option on a monthly basis?**
+
+---
 
 **Option 1**
 - Calculate each customer's monthly net change by adding deposits and subtracting purchases and withdrawals
@@ -443,7 +463,6 @@ ORDER BY month;
 - March has the highest data allocated of 232,335 while April has the lowest of 152,190.
 - Data allocation for this option is moderately stable as it seems to react to month-to-month balance change, which makes this easier to predict.
 
-
 **Option 3**
 - Apply the same logic as Option 1 & 2 with some minor changes
 - Calculate a customer's monthly net change
@@ -480,7 +499,14 @@ ORDER BY month;
 - March has the highest data allocated of 240,065 while April has the lowest of 157,033.
 - Data allocation for this option is the most stable and has the highest values. However, because this is updated in real time it can make it difficult to predict for future data storage.
 
+</details>
+
+
 ### E. Extension Request
+
+<details>
+  <summary>View Solution</summary><br>
+
 The Data Bank team wants you to use the outputs generated from the above sections to create a quick Powerpoint presentation which will be used as marketing materials for both external investors who might want to buy Data Bank shares and new prospective customers who might want to bank with Data Bank.
 
 1. Using the outputs generated from the customer node questions, generate a few headline insights which Data Bank might use to market it’s world-leading security features to potential investors and customers.
@@ -489,18 +515,21 @@ The Data Bank team wants you to use the outputs generated from the above section
 
 View the [PowerPoint presentation](https://1drv.ms/p/c/5173473c9b608ebd/IQAXX-jgqmG2QYO4XGUhNeQGAZc26y_HIOM6KUsbJu1Xzcg?e=eNEhfs)
   
-## Challenges
-- Q4 and Q5 from Customer Transaction, required manipulating DATE_TRUNC() to retrieve specific dates. Such as converting dates into month-ends, building a month-end calendar and joined it to the monthly net changes. 
-- All three options from the Data Allocation Challenge proved to be difficult. Option 1: LAG() for last month’s balance, with NULLs handled for January. Option 2: The hardest. I approximated the 30-day average with a rolling window and used ROW_NUMBER() to count each customer once per month. Option 3: Simple, but negatives had to be set to 0 before summing.
-
+</details>
+  
 ## Key Takeaways
-**Business Insights**
+### Business Insights
 - Each region has 5 distinct nodes that customers are frequently and randomly allocated to. Customers are allocated to a new node on an average of 15 days. While all 5 regions share the same median (15 days) and 95th percentile (28 days), Africa and Europe share the same 80th percentile (24 days) while the remaining regions are the same (23 days). This suggests that Africa and Europe are only a day behind when it comes to allocating customers to a new node, however it still shows that nodes are frequently yet consistently allocated.
 - March has the highest data allocation (~232k to 240k) in all three options while April is the lowest in all three (~152K to 157K). This suggests a baseline of 240k data per month is required for our customers and that April's data may be incomplete and will need further investigation.
 - Option 3 shows the highest and smoothest monthly totals, but because it updates in real time, data allocation changes constantly which may pose difficulties to forecast and can get expensive. Option 2 allocates less and lags in real changes, but it's more predictable and affordable since it relies on the previous 30 days. Overall, Option 2 is the best choice for data allocation because it's more predictable and keeps costs lower. To attract new customers, I recommend a small welcome allocation for their first 30 days. This encourages sign-ups and avoids missing values for new customers who have no previous 30 days of balance history, which would skew the results.
 
-**Key Insights**
+### Key Insights
 - Learn PERCENTILE_CONT() to calculate specific percentile value from a sorted set of numbers
 - Improve DATE_TRUNC() manipulation to round a date to a set interval such as the start of a month for grouping and month-end dates
 - LEFT JOIN with COALESCE() to keep rows with no match and turns NULL into 0 
 - Learn RANGE BETWEEN INTERVAL '30 days' PRECEDING AND CURRENT ROW to define a window by date rather than row count
+
+## Challenges
+- Q4 and Q5 from Customer Transaction, required manipulating DATE_TRUNC() to retrieve specific dates. Such as converting dates into month-ends, building a month-end calendar and joined it to the monthly net changes. 
+- All three options from the Data Allocation Challenge proved to be difficult. Option 1: LAG() for last month’s balance, with NULLs handled for January. Option 2: The hardest. I approximated the 30-day average with a rolling window and used ROW_NUMBER() to count each customer once per month. Option 3: Simple, but negatives had to be set to 0 before summing.
+
