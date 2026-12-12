@@ -17,11 +17,12 @@ Use the Warehouse and Retail Sales data to identify patterns in product sales an
 ## Project Structure
 | File | Description |
 |------|-------------|
-| [01_import.sql](01_import.sql) | Load raw CSV into a table |
-| [02_data_quality.sql](02_data_quality.sql) | Check whitespace, NULLs, duplicates |
-| [03_cleaning.sql](03_cleaning.sql) | Standardize text, fix sales formats, handle NULLs |
+| [01_import.sql](/sql/01_import.sql) | Load raw CSV into a table |
+| [02_data_quality_check.sql](/sql/02_data_quality_check.sql) | Check whitespace, NULLs, duplicates |
+| [03_data_cleaning.sql](03_cleaning.sql) | Standardize text, fix sales formats, handle NULLs |
 | [04_eda.sql](04_eda.sql) | Explore distributions, scope to products, merge supplier variants |
-| [05_analysis.sql](05_analysis.sql) | Analyze the clean dataset to answer the following questions |
+| [05_deep_dive_analysis.sql](05_analysis.sql) | Analyze the clean dataset to answer the following questions |
+| [06_export.sql](05_analysis.sql) | Analyze the clean dataset to answer the following questions |
 
 ## Key Findings
 
