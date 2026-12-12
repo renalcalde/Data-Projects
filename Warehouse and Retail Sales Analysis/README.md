@@ -1,2 +1,31 @@
+# 🛒 Warehouse and Retail Sales Analysis
 
+## Objective
+Use the Warehouse and Retail Sales data to identify patterns in product sales and movement (measured in cases) and give County liquor operations leadership recommendations on purchasing, inventory, and supplier strategy.
+
+**Dataset**: [Warehouse and Retail Sales](https://catalog.data.gov/dataset/warehouse-and-retail-sales?from_hint=eyJxIjoiV2FyZWhvdXNlIGFuZCByZXRhaWwgc2FsZXMiLCJzb3J0IjoicmVsZXZhbmNlIn0%3D)
+
+**Tools**: PostgreSQL & Tableau
+
+### Questions
+1. Which item types sell the most cases?
+2. Which products sell the most cases, and which sell the least?
+3. How has case volume changed over time?
+4. Which suppliers account for the most cases sold?
+5. How do retail sales, warehouse sales, and retail transfers compare across products and over time?
+
+## Project Structure
+| File | Description |
+|------|-------------|
+| [01_import.sql](01_import.sql) | Load raw CSV into a table |
+| [02_data_quality.sql](02_data_quality.sql) | Check whitespace, NULLs, duplicates |
+| [03_cleaning.sql](03_cleaning.sql) | Standardize text, fix sales formats, handle NULLs |
+| [04_eda.sql](04_eda.sql) | Explore distributions, scope to products, merge supplier variants |
+| [05_analysis.sql](05_analysis.sql) | Analyze the clean dataset to answer the following questions |
+
+## Key Findings
+
+## Recommendations
+
+## Limitations
 
