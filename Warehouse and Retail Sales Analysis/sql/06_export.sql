@@ -1,5 +1,5 @@
 
--==================================================================
+--==================================================================
 -- WAREHOUSE AND RETAIL SALES:
 -- 06. Export
 -- Download the product_sales and product as CSV for Tableau
