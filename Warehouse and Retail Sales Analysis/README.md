@@ -22,11 +22,13 @@ Use the Warehouse and Retail Sales data to identify patterns in product sales an
 | [03_data_cleaning.sql](sql/03_data_cleaning.sql) | Standardize text, fix sales formats, handle NULLs |
 | [04_eda.sql](sql/04_eda.sql) | Explore distributions, scope to products, merge supplier variants |
 | [05_deep_dive_analysis.sql](sql/05_deep_dive_analysis.sql) | Analyze the clean dataset to answer the following questions |
-| [06_export.sql](sql/06_export.sql) | Analyze the clean dataset to answer the following questions |
+| [06_export.sql](sql/06_export.sql) | Export the clean data to create visualization |
 
 ## Key Findings
 
 ## Recommendations
 
 ## Limitations
+- The dataset has incomplete monthly records and missing years from 2020 and 2026
+- Sales is measured in cases, dollar amounts are not included
 
