@@ -4,14 +4,16 @@
 
 This project analyzes Montgomery County, Maryland's alcohol Warehouse and Retail Sales dataset from Data.gov. Using PostgreSQL, I explored sales trends, top-performing products, and supplier and item-type performance to identify what drives sales. I then built an interactive Tableau dashboard that visualizes sales by item type and over time, highlighting top sellers and seasonal trends.
 
-<br>
-
 <p align="center">
   <img src="dashboard.png"><br>
-  <a href="https://public.tableau.com/app/profile/ren.alcalde/viz/warehouseandretaildashboard/dashboard">View the Interactive Dashboard</a>
 </p>
 
+**Tools**: PostgreSQL | Tableau
+
+**Live Dashboard**:[Warehouse and Retail Dashboard](https://public.tableau.com/app/profile/ren.alcalde/viz/warehouseandretaildashboard/dashboard)
+
 ## Objective
+
 Use the Warehouse and Retail Sales data to identify patterns in product sales and movement (measured in cases) and give Montgomery County alcohol operations recommendations on purchasing, inventory, and supplier strategy.
 
 ### Questions
@@ -20,25 +22,6 @@ Use the Warehouse and Retail Sales data to identify patterns in product sales an
 3. How has case volume changed over time?
 4. Which suppliers account for the most cases sold?
 5. How do retail sales, warehouse sales, and retail transfers compare across products and over time?
-
-## Dataset & Tools
-
-This project uses **Warehouse and Retail Sales** from Data.gov.
-
-**Dataset** [Warehouse and Retail Sales](https://catalog.data.gov/dataset/warehouse-and-retail-sales?from_hint=eyJxIjoiV2FyZWhvdXNlIGFuZCByZXRhaWwgc2FsZXMiLCJzb3J0IjoicmVsZXZhbmNlIn0%3D)
-
-**Tools**: PostgreSQL & Tableau
-
-## Project Structure
-| File | Description |
-|------|-------------|
-| [01_import.sql](sql/01_import.sql) | Load raw CSV into a table |
-| [02_data_quality_check.sql](sql/02_data_quality_check.sql) | Check whitespace, NULLs, duplicates |
-| [03_data_cleaning.sql](sql/03_data_cleaning.sql) | Standardize text, fix sales formats, handle NULLs |
-| [04_eda.sql](sql/04_eda.sql) | Explore distributions, scope to products, merge supplier variants |
-| [05_deep_dive_analysis.sql](sql/05_deep_dive_analysis.sql) | Analyze the clean dataset to answer the following questions |
-| [06_export.sql](sql/06_export.sql) | Export the clean data to create visualization |
-
 
 ## Key Findings
 
@@ -74,4 +57,61 @@ This project uses **Warehouse and Retail Sales** from Data.gov.
 ## Limitations
 - The dataset has incomplete monthly records and missing years from 2020 and 2026
 - Sales is measured in cases, dollar amounts are not included
+
+## Repository Structure
+
+```text
+Warehouse and Retail Sales Analysis/
+│
+├── data/
+│   └── Mall_Customers.csv
+│
+├── sql/
+│   ├── 01_import.sql
+│   ├── 02_data_quality_check.sql
+│   ├── 03_data_cleaning.sql
+│   ├── 04_eda.sql
+│   ├── 05_deep_dive_analysis.sql
+│   └── 06_export.sql
+│
+└── README.md
+```
+
+
+
+
+
+<br>
+
+
+
+## Objective
+Use the Warehouse and Retail Sales data to identify patterns in product sales and movement (measured in cases) and give Montgomery County alcohol operations recommendations on purchasing, inventory, and supplier strategy.
+
+### Questions
+1. Which item types sell the most cases?
+2. Which products sell the most cases, and which sell the least?
+3. How has case volume changed over time?
+4. Which suppliers account for the most cases sold?
+5. How do retail sales, warehouse sales, and retail transfers compare across products and over time?
+
+
+
+## Dataset & Tools
+
+This project uses **Warehouse and Retail Sales** from Data.gov.
+
+**Dataset** [Warehouse and Retail Sales](https://catalog.data.gov/dataset/warehouse-and-retail-sales?from_hint=eyJxIjoiV2FyZWhvdXNlIGFuZCByZXRhaWwgc2FsZXMiLCJzb3J0IjoicmVsZXZhbmNlIn0%3D)
+
+**Tools**: PostgreSQL & Tableau
+
+## Project Structure
+| File | Description |
+|------|-------------|
+| [01_import.sql](sql/01_import.sql) | Load raw CSV into a table |
+| [02_data_quality_check.sql](sql/02_data_quality_check.sql) | Check whitespace, NULLs, duplicates |
+| [03_data_cleaning.sql](sql/03_data_cleaning.sql) | Standardize text, fix sales formats, handle NULLs |
+| [04_eda.sql](sql/04_eda.sql) | Explore distributions, scope to products, merge supplier variants |
+| [05_deep_dive_analysis.sql](sql/05_deep_dive_analysis.sql) | Analyze the clean dataset to answer the following questions |
+| [06_export.sql](sql/06_export.sql) | Export the clean data to create visualization |
 
