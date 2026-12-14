@@ -29,6 +29,8 @@ The data comes from [College Student Health Behavior Dataset](https://www.kaggle
 
 ## Executive Summary
 
+> **Note**: Percentages refer to records, not individual students. Results show association, not cause, and the data may be synthetic.
+
 ### Overview of Findings
 
 Of the 50,000 records, 50.96% are fit, 43.08% are at-risk and 5.96% are unhealthy. Mental health status, sleep duration and stress level have the strongest associations with health condition. Poor mental health appears in 84.40% of unhealthy records, compared with 12.96% of fit records, and high stress appears in 82.58%, compared with 10.77%. Average sleep also falls from 7.41 hours for fit records to 5.69 hours for unhealthy records. These patterns suggest that wellness programs should focus first on mental health, stress and sleep.
@@ -45,7 +47,7 @@ Below is the overview page from the Tableau dashboard. The dashboard can be view
 ### Factors Associated with Health Condition
 
 <p align="center">
-<img src="img/dashboard.png" alt="Association Score">
+<img src="img/association_score.png" alt="Association Score">
 </p>
 
 - Mental health status (0.33), sleep duration (0.33) and stress level (0.33) have the strongest associations with health condition.
@@ -78,5 +80,19 @@ Below is the overview page from the Tableau dashboard. The dashboard can be view
 - According to the source, some of the data comes from surveys. These responses are subject to self-report bias and may not accurately reflect participants' true conditions.
 
 ## Repository Structure
-
-*Note: Percentages refer to records, not individual students. Results show association, not cause, and the data may be synthetic.*
+```
+student-health-analysis-v2/
+│
+├── data/                                # Raw, cleaned and result CSVs
+│   ├── association_score.csv
+│   ├── clean_student_health.csv
+│   └── student_health.csv
+│
+├── img/                                 # PNG images
+│   ├── dashboard.png
+│   └── association_score.png
+|
+├── student_health.ipynb                 # Jupyter notebook for analysis
+|
+└── README.md                            # Project overview
+```
