@@ -1,5 +1,7 @@
 # 🍺 Warehouse and Retail Sales Analysis
 
+> **Version 2** of my [original analysis](../Warehouse-Retail-Sales-v1) with cleaner data, updated visuals and clearer findings.
+
 ## Project Background
 
 The Montgomery County Warehouse and Retail Sales dataset from Data.gov, is a monthly public dataset tracking alcohol product movement and sales across Montgomery County, Maryland.
