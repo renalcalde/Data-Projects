@@ -39,13 +39,13 @@ This is a lengthy case study, so it is divided into six sections:
 
 **[A. Pizza Metrics](solutions/a_pizza_metrics.md)**: Order volume, delivery success, and pizza type popularity across customers
 
-**[B. Runner and Customer Experience](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%232%3A%20Pizza%20Runner/solutions/B.%20Runner%20and%20Customer%20Experience.md)**: Runner signups, pickup times, delivery speed, and how distance affects performance
+**[B. Runner and Customer Experience](solutions/b_runner_and_customer_experience.md)**: Runner signups, pickup times, delivery speed, and how distance affects performance
 
-**[C. Ingredient Optimisation](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%232%3A%20Pizza%20Runner/solutions/C.%20Ingredient%20Optimisation.md)**: Standard toppings, exclusions, and extras, including building ingredient lists for each order
+**[C. Ingredient Optimisation](solutions/c_ingredient_optimisation.md)**: Standard toppings, exclusions, and extras, including building ingredient lists for each order
 
-**[D. Pricing and Ratings](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%232%3A%20Pizza%20Runner/solutions/D.%20Pricing%20and%20Ratings.md)**: Revenue calculations, extra topping charges, and a new ratings table for runner performance
+**[D. Pricing and Ratings](solutions/d_pricing_and_ratings.md)**: Revenue calculations, extra topping charges, and a new ratings table for runner performance
 
-**[E. Bonus Questions](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%232%3A%20Pizza%20Runner/solutions/E.%20Bonus%20Questions.md)**: Extending the menu by adding a new pizza and updating the related tables
+**[E. Bonus Questions](solutions/e_bonus_questions.md)**: Extending the menu by adding a new pizza and updating the related tables
 
 ## Key Takeaways
 
