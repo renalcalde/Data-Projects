@@ -83,7 +83,7 @@ Based on the uncovered insights, the following recommendations have been provide
 
 ## Repository Structure
 ```
-warehouse-and-retail-sales-analysis/
+warehouse-retail-sales-v2/
 │
 ├── sql/                                 # PostgreSQL queries used for analysis
 │   ├── 01_import.sql
