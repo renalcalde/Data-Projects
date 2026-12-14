@@ -30,7 +30,7 @@ The following two tables will be used for the bonus question:
 
 ## Question and Solution
 
-View the [full code](solutions/balanced_tree_clothing_co.sql)
+View the [full code](solutions/%20balanced_tree_clothing_co.sql)
 
 ### A. High Level Sales Analysis
 
