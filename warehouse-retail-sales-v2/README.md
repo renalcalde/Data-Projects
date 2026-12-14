@@ -1,6 +1,6 @@
 # 🍺 Warehouse and Retail Sales Analysis
 
-> **Version 2** of my [original analysis](https://github.com/renalcalde/data-projects-archieve/tree/main/warehouse-retail-sales-v1) with cleaner data, updated visuals and clearer findings.
+> **Version 2** of my [original analysis](https://github.com/renalcalde/data-projects-archieve/blob/main/warehouse-retail-sales-v1/README.md) with cleaner data, updated visuals and clearer findings.
 
 ## Project Background
 
