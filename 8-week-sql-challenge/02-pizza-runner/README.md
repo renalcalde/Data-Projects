@@ -31,11 +31,11 @@ There are 6 key datasets for this case study:
 
 ## Question and Solution
 
-View the [full code](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%232%3A%20Pizza%20Runner/solutions/pizza_runner.sql)
+View the [full code](solutions/pizza_runner.sql)
 
 This is a lengthy case study, so it is divided into six sections:
 
-**[Data Cleaning](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%232%3A%20Pizza%20Runner/solutions/data_cleaning.sql)**: Handling null values and data types in `customer_orders` and `runner_orders`
+**[Data Cleaning](solutions/data_cleaning.sql)**: Handling null values and data types in `customer_orders` and `runner_orders`
 
 **[A. Pizza Metrics](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%232%3A%20Pizza%20Runner/solutions/A.%20Pizza%20Metrics.md)**: Order volume, delivery success, and pizza type popularity across customers
 
