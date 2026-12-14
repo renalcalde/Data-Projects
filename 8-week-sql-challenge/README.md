@@ -8,7 +8,7 @@ As a self-taught analyst, I took on this challenge to sharpen my analytical skil
 
 | # | Case Study | Status |
 |---|------------|-------|
-| 1 | [Danny's Diner](https://github.com/renalcalde/Data-Projects/tree/main/8%20Week%20SQL%20Challenge/Case%20Study%20%231%3A%20Danny's%20Diner) | ✅ Complete |
+| 1 | [Danny's Diner](01-dannys-diner) | ✅ Complete |
 | 2 | [Pizza Runner](https://github.com/renalcalde/Data-Projects/tree/main/8%20Week%20SQL%20Challenge/Case%20Study%20%232%3A%20Pizza%20Runner) | ✅ Complete |
 | 3 | [Foodie-Fi](https://github.com/renalcalde/Data-Projects/tree/main/8%20Week%20SQL%20Challenge/Case%20Study%20%233%3A%20Foodie-Fi) | ✅ Complete |
 | 4 | [Data Bank](https://github.com/renalcalde/Data-Projects/tree/main/8%20Week%20SQL%20Challenge/Case%20Study%20%234%3A%20Data%20Bank) | ✅ Complete |
