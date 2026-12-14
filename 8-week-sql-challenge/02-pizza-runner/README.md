@@ -37,7 +37,7 @@ This is a lengthy case study, so it is divided into six sections:
 
 **[Data Cleaning](solutions/data_cleaning.sql)**: Handling null values and data types in `customer_orders` and `runner_orders`
 
-**[A. Pizza Metrics](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%232%3A%20Pizza%20Runner/solutions/A.%20Pizza%20Metrics.md)**: Order volume, delivery success, and pizza type popularity across customers
+**[A. Pizza Metrics](solutions/a_pizza_metrics.md)**: Order volume, delivery success, and pizza type popularity across customers
 
 **[B. Runner and Customer Experience](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%232%3A%20Pizza%20Runner/solutions/B.%20Runner%20and%20Customer%20Experience.md)**: Runner signups, pickup times, delivery speed, and how distance affects performance
 
