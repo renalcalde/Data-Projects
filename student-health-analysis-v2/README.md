@@ -1,6 +1,6 @@
 # 🎓 College Student Health Analysis
 
-This is the second version of my [Student Health Dashboard](https://github.com/renalcalde/Data-Projects/blob/main/Student%20Health%20Dashboard/README.md), rebuilt with a Python analysis and an updated Tableau dashboard.
+This is the second version of my [Student Health Dashboard](https://github.com/renalcalde/data-projects-archieve/tree/main/student-health-analysis-v1), rebuilt with a Python analysis and an updated Tableau dashboard.
 
 An analysis of which lifestyle and behavioral factors are most associated with college students' health condition (fit, at-risk, or unhealthy), using 50,000 records from the [College Student Health Behavior Dataset](https://www.kaggle.com/datasets/ziya07/college-student-health-behavior-dataset) on Kaggle.
 
