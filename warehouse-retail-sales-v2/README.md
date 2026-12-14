@@ -85,6 +85,10 @@ Based on the uncovered insights, the following recommendations have been provide
 ```
 warehouse-retail-sales-v2/
 │
+├── img/                                 # PNG images
+│   ├── dashboard.png
+│   └── erd.png
+|
 ├── sql/                                 # PostgreSQL queries used for analysis
 │   ├── 01_import.sql
 │   ├── 02_data_quality_check.sql
@@ -93,9 +97,6 @@ warehouse-retail-sales-v2/
 │   ├── 05_deep_dive_analysis.sql
 │   └── 06_export.sql
 │
-├── img/                                 # PNG images
-│   ├── dashboard.png
-│   └── erd.png
 |
 └── README.md                            # Project overview
 ```
