@@ -32,13 +32,13 @@ View the [full code](solutions/data_mart.sql)
 
 This is a lengthy case study, so it is divided into four sections:
 
-[1. Data Cleansing Steps](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%235%3A%20Data%20Mart/solutions/1.%20Data%20Cleansing%20Steps.md): Clean weekly sales and create a new table with this new information
+[1. Data Cleansing Steps](solutions/01-data-cleansing-steps.md): Clean weekly sales and create a new table with this new information
 
-[2. Data Exploration](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%235%3A%20Data%20Mart/solutions/2.%20Data%20Exploration.md): Explore and understand the dataset
+[2. Data Exploration](solutions/02-data-exploration.md): Explore and understand the dataset
 
-[3. Before & After Analysis](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%235%3A%20Data%20Mart/solutions/3.%20Before%20%26%20After%20Analysis.md): Analyze the dataset to understand the impact of the new change
+[3. Before & After Analysis](solutions/03-before-and-after-analysis.md): Analyze the dataset to understand the impact of the new change
 
-[4. Bonus Question](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%235%3A%20Data%20Mart/solutions/4.%20Bonus%20Question.md): Further explore the impact of the new change 
+[4. Bonus Question](solutions/04-bonus-question.md): Further explore the impact of the new change 
 
 ## Key Takeaways
 
