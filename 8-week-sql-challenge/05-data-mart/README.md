@@ -28,7 +28,7 @@ There is only one dataset for this case study:
 
 ## Question and Solution
 
-View the [full code](https://github.com/renalcalde/Data-Projects/blob/main/8%20Week%20SQL%20Challenge/Case%20Study%20%235%3A%20Data%20Mart/solutions/data_mart.sql)
+View the [full code](solutions/data_mart.sql)
 
 This is a lengthy case study, so it is divided into four sections:
 
