@@ -9,10 +9,10 @@ As a self-taught analyst, I took on this challenge to sharpen my analytical skil
 | # | Case Study | Status |
 |---|------------|-------|
 | 1 | [Danny's Diner](01-dannys-diner) | ✅ Complete |
-| 2 | [Pizza Runner](https://github.com/renalcalde/Data-Projects/tree/main/8%20Week%20SQL%20Challenge/Case%20Study%20%232%3A%20Pizza%20Runner) | ✅ Complete |
-| 3 | [Foodie-Fi](https://github.com/renalcalde/Data-Projects/tree/main/8%20Week%20SQL%20Challenge/Case%20Study%20%233%3A%20Foodie-Fi) | ✅ Complete |
-| 4 | [Data Bank](https://github.com/renalcalde/Data-Projects/tree/main/8%20Week%20SQL%20Challenge/Case%20Study%20%234%3A%20Data%20Bank) | ✅ Complete |
-| 5 | [Data Mart](https://github.com/renalcalde/Data-Projects/tree/main/8%20Week%20SQL%20Challenge/Case%20Study%20%235%3A%20Data%20Mart) | ✅ Complete | 
-| 6 | [Clique Bait](https://github.com/renalcalde/Data-Projects/tree/main/8%20Week%20SQL%20Challenge/Case%20Study%20%236%3A%20Clique%20Bait) | ✅ Complete |
-| 7 | [Balanced Tree Clothing Co.](https://github.com/renalcalde/Data-Projects/tree/main/8%20Week%20SQL%20Challenge/Case%20Study%20%237%3A%20Balanced%20Tree%20Clothing%20Co.) | ✅ Complete |
-| 8 | [Fresh Segments](https://github.com/renalcalde/Data-Projects/tree/main/8%20Week%20SQL%20Challenge/Case%20Study%20%238%3A%20Fresh%20Segments) | ✅ Complete |
+| 2 | [Pizza Runner](02-pizza-runner) | ✅ Complete |
+| 3 | [Foodie-Fi](03-foodie-fi) | ✅ Complete |
+| 4 | [Data Bank](04-data-bank) | ✅ Complete |
+| 5 | [Data Mart](05-data-mart) | ✅ Complete | 
+| 6 | [Clique Bait](06-clique-bait) | ✅ Complete |
+| 7 | [Balanced Tree Clothing Co.](07-balanced-tree) | ✅ Complete |
+| 8 | [Fresh Segments](08-fresh-segments) | ✅ Complete |
