@@ -86,6 +86,12 @@ Sales peak in November and drop sharply in December, while AOV peaks in January.
 
 - Send a follow-up offer within the first 90 days of a first purchase, since 46.4% return in that window. Target holiday shoppers with a post-purchase offer, as they are less likely to return (34.7% for November 2010 and 15.8% for December 2010 cohorts).
 
+## Limitations
+
+- The data starts in December 2009, so 2009 is only a partial year, and December 2011 contains only a few days. Depending on the analysis, I excluded December 2011 from the monthly trend to avoid a misleading drop, and dropped 2009 from the yearly trend.
+
+- I was unfamiliar with many business terms going in, such as RFM (Recency, Frequency, Monetary) segmentation. I researched it and used it to rank customers by how recently they bought, how often they buy, and how much they spend.
+
 ## Repository Structure
 ```
 sales-customer-retention/
