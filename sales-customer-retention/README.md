@@ -76,7 +76,7 @@ Sales peak in November and drop sharply in December, while AOV peaks in January.
 
 - Customers with the most cancelled invoices are not the ones who cancel most often. Among customers with at least 10 invoices, the highest rates are 60.0% (customer 15309), 57.1% (16163) and 56.5% (13115). More than half of these customers' invoices were cancellations, though they are small accounts with only 10 to 23 invoices each.
 
-## Recommendations
+## Recommendation
 
 -  Build stocks prior to peak season (September and November), prioritizing top sellers such as Regency Cakestand and White Hanging Heart T-Light Holder. Additionally, test promotions in December and Janurary to help soften post-holiday drops.
 
