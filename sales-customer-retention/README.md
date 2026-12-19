@@ -40,6 +40,10 @@ Sales peak in November and drop sharply in December, while AOV peaks in January.
 
 - For January to November, 2011 generated £8.86M in gross revenue, 3.0% more than 2010 (£8.60M). Orders fell 3.7% (17.4K vs. 18.1K), while AOV rose 7.0% (£508.86 vs. £475.61), so the growth came from larger orders and not from more orders.
 
+<p align="center">
+<img src="img/seasonality.png" alt="Seasonality">
+</p>
+
 ### Products and International markets
 
 - The top three products by net revenue are the Regency Cakestand 3 Tier (£314K), White Hanging Heart T-Light Holder (£252K) and Party Bunting (£147K). The Cakestand earns 2.1 to 2.4 times as much as products 3 to 5. 
@@ -52,11 +56,19 @@ Sales peak in November and drop sharply in December, while AOV peaks in January.
 
 - At-risk spent £1.73M (10.6% of revenue), but last bought about a year ago on average (379 days), they're worth trying to win back.
 
+<p align="center">
+<img src="img/revenue_pct.png" alt="RFM Revenue Percentage">
+</p>
+
 ### Customer Returning Rates
 
 - 72.4% of customers placed at least two orders, and 46.4% returned within 90 days of their first purchase. 
 
 - Among cohorts with a full 90 days of data, July and August cohorts returned most often (44.3% and 52.8% in 2010, 55.4% and 49.5% in 2011), while holiday cohorts returned least (34.7% for November 2010, 15.8% for December 2010). This suggests holiday shoppers may be more seasonal, one-off buyers, though the December 2010 cohort is small (76 customers).
+
+<p align="center">
+<img src="img/90_day_return.png" alt="90 Days Return Rate">
+</p>
 
 ### Cancellations
 
