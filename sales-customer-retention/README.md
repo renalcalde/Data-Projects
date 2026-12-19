@@ -14,13 +14,13 @@ Insights and recommendations are provided based on the following questions:
 4. What share of customers come back to buy again after their first recorded purchase, and how does this differ across monthly cohorts?
 5. How much revenue is lost to order cancellations, and which products and customers account for most of it?
 
-Link to the data source can be found [here]().
+Link to the data source can be found [here](https://archive.ics.uci.edu/dataset/502/online+retail+ii).
 
-The Jupyter notebook that uses Python to inspect, clean, and analyze data can be found [here]().
+The Jupyter notebook that uses Python to inspect, clean, and analyze data can be found [here](sales_customer_retention.ipynb).
 
 ## Data Overview & Tools
 
-The data comes from [Online Retail II]() by Daqing Chen in the UCI Machine Learning Repository, licensed under CC BY 4.0, which contains about one million transactions.
+The data comes from [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) by Daqing Chen in the UCI Machine Learning Repository, licensed under CC BY 4.0, which contains about one million transactions.
 
 **Tools**: Python (pandas, NumPy, Matplotlib)
 
