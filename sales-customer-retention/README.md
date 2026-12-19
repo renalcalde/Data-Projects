@@ -57,7 +57,7 @@ Sales peak in November and drop sharply in December, while AOV peaks in January.
 - At-risk spent £1.73M (10.6% of revenue), but last bought about a year ago on average (379 days), they're worth trying to win back.
 
 <p align="center">
-<img src="img/revenue_pct.png" alt="RFM Revenue Percentage">
+<img src="img/rfm_revenue_pct.png" alt="RFM Revenue Percentage">
 </p>
 
 ### Customer Returning Rates
