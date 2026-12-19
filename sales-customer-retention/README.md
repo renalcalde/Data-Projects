@@ -90,16 +90,15 @@ Sales peak in November and drop sharply in December, while AOV peaks in January.
 ```
 sales-customer-retention/
 │
-├── data/                                # Raw, cleaned and result CSVs
-│   ├── association_score.csv
-│   ├── clean_student_health.csv
-│   └── student_health.csv
+├── data/                                # Supporting files
+│   └── non_products.txt
 │
 ├── img/                                 # PNG images
-│   ├── dashboard.png
-│   └── association_score.png
+│   ├── 90_return_rate.png
+│   ├── rfm_revenue_pct.png
+│   └── seasonality.png
 |
-├── student_health.ipynb                 # Jupyter notebook for analysis
+├── sales_customer_retention.ipynb       # Jupyter notebook for analysis
 |
 └── README.md                            # Project overview
 ```
