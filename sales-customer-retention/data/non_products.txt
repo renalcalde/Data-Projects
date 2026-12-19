@@ -1,0 +1,14 @@
+
+ADJUST           67  ADJUSTMENT BY JOHN ON 26/01/2010 16
+ADJUST2           3   ADJUSTMENT BY PETER ON JUN 25 2010
+AMAZONFEE        36                           AMAZON FEE
+B                 6                      ADJUST BAD DEBT
+BANK CHARGES    100                         BANK CHARGES
+C2              274                             CARRIAGE
+CRUK             16                      CRUK COMMISSION
+DOT            1423                       DOTCOM POSTAGE
+M              1392                               MANUAL
+POST           2079                              POSTAGE
+S               101                              SAMPLES
+TEST001          15              THIS IS A TEST PRODUCT.
+TEST002           1              THIS IS A TEST PRODUCT.
