@@ -20,7 +20,7 @@ The Jupyter notebook that uses Python to inspect, clean, and analyze data can be
 
 ## Data Overview & Tools
 
-The data comes from [Online Retail II]() on UCI Machine Learning Repository, which contains about one million transactions.
+The data comes from [Online Retail II]() by Daqing Chen in the UCI Machine Learning Repository, licensed under CC BY 4.0, which contains about one million transactions.
 
 **Tools**: Python (pandas, NumPy, Matplotlib)
 
@@ -87,3 +87,19 @@ Sales peak in November and drop sharply in December, while AOV peaks in January.
 - Send a follow-up offer within the first 90 days of a first purchase, since 46.4% return in that window. Target holiday shoppers with a post-purchase offer, as they are less likely to return (34.7% for November 2010 and 15.8% for December 2010 cohorts).
 
 ## Repository Structure
+```
+sales-customer-retention/
+│
+├── data/                                # Raw, cleaned and result CSVs
+│   ├── association_score.csv
+│   ├── clean_student_health.csv
+│   └── student_health.csv
+│
+├── img/                                 # PNG images
+│   ├── dashboard.png
+│   └── association_score.png
+|
+├── student_health.ipynb                 # Jupyter notebook for analysis
+|
+└── README.md                            # Project overview
+```
